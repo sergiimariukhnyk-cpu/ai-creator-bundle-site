@@ -248,7 +248,7 @@ window.APP_CONFIG = {
     number: "[TODO_COMPANY_NUMBER]",
     jurisdiction: "[TODO_JURISDICTION]"
   },
-  support: { email: "[TODO_SUPPORT_EMAIL]" },
+  support: { email: "aicreator.official@proton.me" },
   delivery: { method: "[TODO_DELIVERY_METHOD]" },
 
   seo: {
