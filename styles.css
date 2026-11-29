@@ -443,3 +443,6 @@ html{scroll-padding-top:var(--scroll-pad,76px)}
 /* ===== pricing summary: struck-through separate total, larger bundle price (v13) ===== */
 .price-summary .sum-sep .sum-val{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1.5px}
 .price-summary .sum-bundle .price-now{font-size:clamp(3rem,9vw,4.25rem)}
+
+/* thank-you help line */
+.help{margin:var(--s3) 0 var(--s2)}
