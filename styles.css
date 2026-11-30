@@ -446,3 +446,10 @@ html{scroll-padding-top:var(--scroll-pad,76px)}
 
 /* thank-you help line */
 .help{margin:var(--s3) 0 var(--s2)}
+
+/* ===== Cookie settings link (v14) ===== */
+.linklike{appearance:none;background:none;border:0;padding:0;margin:0;font:inherit;color:var(--ink);text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:.15em;min-height:28px}
+.linklike:hover{color:var(--cobalt)}
+.linklike[hidden]{display:none}
+.footer-bottom .linklike{color:var(--muted)}
+.consent .fine{margin:0}

@@ -581,16 +581,35 @@
   }
   function initTracking() {
     var T = C.tracking || {}; if (!T.enabled || !/^\d{8,20}$/.test(String(T.metaPixelId || "")) || initTracking.done) { return; } initTracking.done = true;
+    var link = $("#cookie-settings");
+    var start = function () { var idle = window.requestIdleCallback || function (f) { setTimeout(f, 1500); }; idle(function () { loadPixel(String(T.metaPixelId)); }); };
+    function closeBox(box, focusLink) { box.remove(); if (focusLink && link) { link.focus(); } }
+    /* Consent dialog: shown on the first visit and again whenever the visitor opens "Cookie settings". */
+    function showConsent(reopen) {
+      var old = $(".consent"); if (old) { old.remove(); }
+      var box = el("div", "consent"); box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Cookie settings");
+      box.appendChild(el("p", "", "We'd like to use Meta Pixel to measure ads. It's optional; choose what works for you."));
+      if (reopen) { var cur = store("avic-consent"); box.appendChild(el("p", "fine", "Your current choice: " + (cur === "granted" ? "accepted" : cur === "denied" ? "declined" : "not set") + ".")); }
+      var row = el("div", "cta-row"), ok = el("button", "btn btn-primary btn-sm", "Accept"), no = el("button", "btn btn-ghost btn-sm", "Decline");
+      ok.type = no.type = "button"; row.appendChild(ok); row.appendChild(no);
+      if (reopen) { var cl = el("button", "btn btn-ghost btn-sm", "Close"); cl.type = "button"; cl.addEventListener("click", function () { closeBox(box, true); }); row.appendChild(cl); }
+      box.appendChild(row); doc.body.appendChild(box);
+      ok.addEventListener("click", function () {
+        store("avic-consent", "granted"); closeBox(box, reopen);
+        if (pixelLoaded && window.fbq) { window.fbq("consent", "grant"); } else { start(); }
+      });
+      no.addEventListener("click", function () {
+        store("avic-consent", "denied"); tq.length = 0; closeBox(box, reopen);
+        if (pixelLoaded && window.fbq) { window.fbq("consent", "revoke"); }
+      });
+      box.addEventListener("keydown", function (e) { if (e.key === "Escape" && reopen) { closeBox(box, true); } });
+      if (reopen) { ok.focus(); }
+    }
+    if (link) { link.hidden = false; link.addEventListener("click", function () { showConsent(true); }); }
     var consent = store("avic-consent");
     if (consent === "denied") { return; }
-    var start = function () { var idle = window.requestIdleCallback || function (f) { setTimeout(f, 1500); }; idle(function () { loadPixel(String(T.metaPixelId)); }); };
     if (!T.requireConsent || consent === "granted") { start(); return; }
-    var box = el("div", "consent"); box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Cookie consent");
-    box.appendChild(el("p", "", "We'd like to use Meta Pixel to measure ads. It's optional; choose what works for you."));
-    var row = el("div", "cta-row"), ok = el("button", "btn btn-primary btn-sm", "Accept"), no = el("button", "btn btn-ghost btn-sm", "Decline");
-    ok.type = no.type = "button"; row.appendChild(ok); row.appendChild(no); box.appendChild(row); doc.body.appendChild(box);
-    ok.addEventListener("click", function () { store("avic-consent", "granted"); box.remove(); start(); });
-    no.addEventListener("click", function () { store("avic-consent", "denied"); tq.length = 0; box.remove(); });
+    showConsent(false);
   }
 
   /* ---------- visibility ---------- */
