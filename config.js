@@ -260,7 +260,8 @@ window.APP_CONFIG = {
     ogImageHeight: 630
   },
 
-  tracking: { metaPixelId: "[TODO_META_PIXEL_ID]", enabled: true, requireConsent: true }
+  // Meta Pixel: loaded by app.js only after the visitor accepts the consent banner (requireConsent). app.js fires PageView once per page load and InitiateCheckout on purchase-button clicks. Do not paste the Meta snippet into the HTML: it would bypass consent and duplicate PageView. Purchase must come from the verified Kwiga/Stripe payment, never from thank-you.html.
+  tracking: { metaPixelId: "29509370642027671", enabled: true, requireConsent: true }
 };
 
 /* Derived values — counts and durations come from the confirmed products. */
