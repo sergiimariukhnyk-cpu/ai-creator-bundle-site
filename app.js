@@ -575,6 +575,7 @@
   function loadPixel(id) {
     if (pixelLoaded) { return; } pixelLoaded = true;
     var f = window.fbq = function () { f.callMethod ? f.callMethod.apply(f, arguments) : f.queue.push(arguments); };
+    if (!window._fbq) { window._fbq = f; }
     f.push = f; f.loaded = true; f.version = "2.0"; f.queue = [];
     var s = el("script"); s.async = true; s.src = "https://connect.facebook.net/en_US/fbevents.js"; doc.head.appendChild(s);
     f("init", id); f("track", "PageView"); tq.splice(0).forEach(function (e) { f("track", e); });
