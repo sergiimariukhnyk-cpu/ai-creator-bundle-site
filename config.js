@@ -56,8 +56,7 @@ window.APP_CONFIG = {
     image: {
       desktop: { src: "assets/img/hero/hero-ai-creator-bundle-v2.webp", width: 1402, height: 1122 },
       mobile: { src: "assets/img/hero/hero-ai-creator-bundle-v2.webp", width: 1402, height: 1122 },
-      alt: "Three-course AI Creator Bundle covering visual creation, character animation and filmmaking.",
-      caption: "Concept artwork illustrating the bundle’s topics."
+      alt: "Three-course AI Creator Bundle covering visual creation, character animation and filmmaking."
     }
   },
 
