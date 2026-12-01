@@ -54,8 +54,8 @@ window.APP_CONFIG = {
     valueLine: "Beginner-friendly · {courses} courses · {lessons} video lessons", // counts are computed from confirmed products
     // Hero artwork: desktop (>900px) and mobile files. Paths are applied by app.js; index.html carries the same defaults for first paint.
     image: {
-      desktop: { src: "assets/img/hero/hero-ai-creator-bundle-desktop.webp", width: 2000, height: 1600 },
-      mobile: { src: "assets/img/hero/hero-ai-creator-bundle-mobile.webp", width: 1200, height: 1200 },
+      desktop: { src: "assets/img/hero/hero-ai-creator-bundle-v2.webp", width: 1402, height: 1122 },
+      mobile: { src: "assets/img/hero/hero-ai-creator-bundle-v2.webp", width: 1402, height: 1122 },
       alt: "Three-course AI Creator Bundle covering visual creation, character animation and filmmaking.",
       caption: "Concept artwork illustrating the bundle’s topics."
     }
