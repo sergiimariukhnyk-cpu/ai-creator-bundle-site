@@ -23,14 +23,14 @@ window.APP_CONFIG = {
     oldPriceConfirmed: false, // computed: true when every confirmed course has a numeric price
     discountPct: null, // computed
     saving: null, // computed: oldPrice - currentPrice
-    access: "[TODO_ACCESS_TYPE]",
+    access: "Unlimited access to all 3 courses and 28 video lessons.",
     guarantee: "30-day money-back guarantee: request a full refund for any reason within 30 days of purchase.", // "NONE" hides the section
     numberOfLessons: null, // computed below from confirmed products
     totalDuration: null, // computed from lesson durations
     language: "English",
     platform: "Kwiga", // confirmed learning platform
     loginUrl: "[TODO_COURSE_LOGIN_URL]",
-    delivery: "[TODO_DELIVERY_METHOD]",
+    delivery: "After successful payment, you’ll receive an email with instructions to access your courses.",
     updatePolicy: "[TODO_UPDATE_POLICY]"
   },
 
