@@ -372,7 +372,7 @@
     (C.bonuses || []).forEach(function (b) { if (b && b.title) { list.appendChild(el("li", "", "Bonus: " + b.title)); } });
     var meta = $("#price-meta"); meta.textContent = "";
     function row(k, v) { var d = el("div"); d.appendChild(el("dt", "", k)); var dd = el("dd"); if (isTodo(v)) { if (isProd()) { return; } dd.appendChild(el("span", "todo", "To be confirmed")); } else { dd.textContent = v; } d.appendChild(dd); meta.appendChild(d); }
-    row("Access", P.access); row("Access delivery", P.delivery);
+    row("Access", P.accessShort || P.access); row("Access delivery", P.deliveryShort || P.delivery);
     var gl = $("#guarantee-line"); if (gl) { if (!isTodo(P.guarantee)) { $("#guarantee-text").textContent = P.guarantee; gl.hidden = false; } else { gl.hidden = true; } }
   }
 

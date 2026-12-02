@@ -24,6 +24,7 @@ window.APP_CONFIG = {
     discountPct: null, // computed
     saving: null, // computed: oldPrice - currentPrice
     access: "Unlimited access to all 3 courses and 28 video lessons.",
+    accessShort: "Unlimited access", // short text for the pricing block only; the full text above is used in the FAQ and legal pages
     guarantee: "30-day money-back guarantee: request a full refund for any reason within 30 days of purchase.", // "NONE" hides the section
     numberOfLessons: null, // computed below from confirmed products
     totalDuration: null, // computed from lesson durations
@@ -31,6 +32,7 @@ window.APP_CONFIG = {
     platform: "Kwiga", // confirmed learning platform
     loginUrl: "[TODO_COURSE_LOGIN_URL]",
     delivery: "After successful payment, you’ll receive an email with instructions to access your courses.",
+    deliveryShort: "Access instructions emailed after payment", // pricing block only
     updatePolicy: "[TODO_UPDATE_POLICY]"
   },
 
