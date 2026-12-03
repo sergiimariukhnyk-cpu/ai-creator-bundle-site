@@ -8,7 +8,7 @@ window.APP_CONFIG = {
   locale: "en-US",
   currencyCode: "USD",
   domain: "[TODO_DOMAIN]", // e.g. "https://example.com" (no trailing slash)
-  paymentUrl: "https://ai-creator-official.kwiga.com/o/UCDj1iWVn0uK/payment", // permanent Kwiga payment link, https only. Do not use temporary checkout.stripe.com addresses.
+  paymentUrl: "https://ai-creator-official.kwiga.com/o/UCDj1iWVn0uK/payment?locale=en", // permanent Kwiga payment link, https only. Do not use temporary checkout.stripe.com addresses.
   videoMode: "facade", // "facade" | "lazy"
 
   brand: { name: "AI Video and Images Creation" },
